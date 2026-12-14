@@ -5,12 +5,15 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
@@ -50,7 +53,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.marketinsights.core.designsystem.MarketColors
 import com.marketinsights.core.designsystem.PriceTicker
 import com.marketinsights.core.designsystem.rememberTickFlash
-import com.marketinsights.core.designsystem.tickFlash
 import com.marketinsights.core.domain.ValidationResult
 import com.marketinsights.core.model.InsightScores
 import com.marketinsights.core.model.Quote
@@ -344,26 +346,27 @@ private fun VerdictAndScores(verdict: String, scores: InsightScores) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(verdict, style = MaterialTheme.typography.titleSmall)
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            // Match chip heights when labels wrap to different line counts.
+            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             ScoreChip(
                 title = financialLabel(scores.financialStrength),
                 score = scores.financialStrength,
                 tone = scoreTone(scores.financialStrength, highIsGood = true),
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
             )
             ScoreChip(
                 title = valuationLabel(scores.valuation),
                 score = scores.valuation,
                 tone = scoreTone(scores.valuation, highIsGood = true),
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
             )
             ScoreChip(
                 title = technicalLabel(scores.technical),
                 score = scores.technical,
                 tone = scoreTone(scores.technical, highIsGood = true),
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
             )
         }
     }
@@ -382,8 +385,10 @@ private fun ScoreChip(
         color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier
+                .fillMaxHeight()
+                .padding(horizontal = 10.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(title, style = MaterialTheme.typography.labelSmall, color = MarketColors.Neutral, maxLines = 2)
             Text(
@@ -422,11 +427,16 @@ private fun OrderTicketFields(
                 FilterChip(selected = ticket.side == side, onClick = { onSideChange(side) }, label = { Text(side.name) })
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            // Stretch both fields to the taller label (Limit vs Qty).
+            modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             OutlinedTextField(
                 ticket.quantity,
                 onQuantityChange,
-                Modifier.weight(1f),
+                Modifier.weight(1f).fillMaxHeight(),
                 label = { Text("Qty") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 singleLine = true,
@@ -434,7 +444,7 @@ private fun OrderTicketFields(
             OutlinedTextField(
                 ticket.limitPrice,
                 onLimitPriceChange,
-                Modifier.weight(1f),
+                Modifier.weight(1f).fillMaxHeight(),
                 label = { Text("Limit (blank = market)") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
