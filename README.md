@@ -43,6 +43,9 @@ gradle wrapper --gradle-version 8.11.1   # first time only, then commit the wrap
 and add `iosApp/iosApp/*.swift`; the framework is linked through the standard
 `embedAndSignAppleFrameworkForXcode` build phase.
 
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/805584f5-ddb2-4732-ab31-187e7101a7c4" />
+
+
 ## Swift interop
 `TradeApi` is a small, Swift-friendly facade: Strings for prices at the boundary (no Double
 drift), sealed results as exhaustive Swift enums and Flows as `AsyncSequence` (via SKIE).
